@@ -1,0 +1,20 @@
+builds: 64 (3.11.1 .. 3.14.10); libm: ['glibc 2.43']; probes: 93
+
+changes between consecutive patch releases of one minor: 0
+
+changes at a minor boundary: 9
+  builtin.sum                  3.11.18 -> 3.12.0   eb709a6fd2a94a69 -> 773dc999eae395ba
+  math.fma                     3.12.16 -> 3.13.0   absent -> a04a0b7719ca4ef7
+  math.sumprod                 3.11.18 -> 3.12.0   absent -> 2d7e0d0f93188c48
+  random.binomialvariate       3.11.18 -> 3.12.0   absent -> b68a22f7186346e4
+  statistics.NormalDist        3.13.18 -> 3.14.0   274dff68e4b4b1d3 -> de3d26473aa767d5
+  statistics.correlation       3.11.18 -> 3.12.0   474ade67669a2711 -> 17dd6b6671f64c19
+  statistics.correlation       3.12.16 -> 3.13.0   17dd6b6671f64c19 -> 62c26b20695d591a
+  statistics.covariance        3.11.18 -> 3.12.0   4010555fba7269c9 -> 39e4e1419e35b568
+  statistics.linear_regression 3.11.18 -> 3.12.0   f7527293880a4c38 -> 36124a3528d62f70
+
+distinct outputs per probe within each minor (1 = stable across every patch):
+  3.11: 17 builds (3.11.1..3.11.18), probes with >1 output: none
+  3.12: 17 builds (3.12.0..3.12.16), probes with >1 output: none
+  3.13: 19 builds (3.13.0..3.13.18), probes with >1 output: none
+  3.14: 11 builds (3.14.0..3.14.10), probes with >1 output: none
