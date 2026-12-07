@@ -1,0 +1,252 @@
+== out/cpython-3.14.10-linux-glibc.tsv: manifest b10bfd0b3bda | python CPython 3.14.10 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  796 err/out_of_range=   0 max_ulp=1499 cdf:0742
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  194 err/out_of_range=   0 max_ulp=4.36343e+18 upper_by_sub:0156
+== out/pypy-3.12.15-linux-glibc.tsv: manifest b10bfd0b3bda | python PyPy 3.12.15 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=  334 err/out_of_range=   0 max_ulp=3 erf:0350
+  erfc               n= 2000 not_nearest= 1594 err/out_of_range=   0 max_ulp=488 erfc:1012
+  erfc_z             n=  800 not_nearest=  794 err/out_of_range=   0 max_ulp=453 erfc_z:0751
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=  794 err/out_of_range=   0 max_ulp=453 half_erfc_z:0751
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=  273 err/out_of_range=   0 max_ulp=968 sum:0471
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  195 err/out_of_range=   0 max_ulp=4.36591e+18 upper_by_sub:0155
+== out/cpython-3.11.18-linux-glibc.tsv: manifest b10bfd0b3bda | python CPython 3.11.18 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=  273 err/out_of_range=   0 max_ulp=968 sum:0471
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  194 err/out_of_range=   0 max_ulp=4.36591e+18 upper_by_sub:0155
+== out/pypy-3.11.17-linux-glibc.tsv: manifest b10bfd0b3bda | python PyPy 3.11.17 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=  334 err/out_of_range=   0 max_ulp=3 erf:0350
+  erfc               n= 2000 not_nearest= 1594 err/out_of_range=   0 max_ulp=488 erfc:1012
+  erfc_z             n=  800 not_nearest=  794 err/out_of_range=   0 max_ulp=453 erfc_z:0751
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=  794 err/out_of_range=   0 max_ulp=453 half_erfc_z:0751
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=  273 err/out_of_range=   0 max_ulp=968 sum:0471
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  195 err/out_of_range=   0 max_ulp=4.36591e+18 upper_by_sub:0155
+== out/cpython-3.12.16-linux-glibc.tsv: manifest b10bfd0b3bda | python CPython 3.12.16 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  194 err/out_of_range=   0 max_ulp=4.36591e+18 upper_by_sub:0155
+== out/cpython-3.13.18-linux-glibc.tsv: manifest b10bfd0b3bda | python CPython 3.13.18 | linux x86_64 | ('glibc', '2.43')
+  atan               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atan2              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  atanh              n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  cbrt               n= 2000 not_nearest=  997 err/out_of_range=   0 max_ulp=3 cbrt:1360
+  cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
+  cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
+  erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
+  gamma              n= 2000 not_nearest= 1235 err/out_of_range=   0 max_ulp=5 gamma:0066
+  half_erfc_z        n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  hypot              n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  lgamma             n= 2000 not_nearest=  905 err/out_of_range=   0 max_ulp=165 lgamma:0665
+  log                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  log1p              n= 2000 not_nearest=   14 err/out_of_range=   0 max_ulp=1 log1p:0347
+  pow                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  rnd_expovariate    n=  100 (no reference: compared only between outputs)
+  rnd_gauss          n=  100 (no reference: compared only between outputs)
+  rnd_lognormvariate n=  100 (no reference: compared only between outputs)
+  rnd_normalvariate  n=  100 (no reference: compared only between outputs)
+  rnd_random         n=  100 (no reference: compared only between outputs)
+  sin                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sinh               n= 2000 not_nearest=   21 err/out_of_range=   0 max_ulp=1 sinh:0040
+  sqrt               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  sum                n=  500 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
+  tan                n= 2000 not_nearest=    5 err/out_of_range=   0 max_ulp=1 tan:0349
+  upper_by_sub       n=  200 not_nearest=  194 err/out_of_range=   0 max_ulp=4.36591e+18 upper_by_sub:0155
+-- out/cpython-3.14.10-linux-glibc.tsv vs out/pypy-3.12.15-linux-glibc.tsv: 4629 cases differ
+   cdf: 800 (e.g. cdf:0000)
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 40 (e.g. upper_by_sub:0002)
+-- out/cpython-3.14.10-linux-glibc.tsv vs out/cpython-3.11.18-linux-glibc.tsv: 1108 cases differ
+   cdf: 800 (e.g. cdf:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 35 (e.g. upper_by_sub:0002)
+-- out/cpython-3.14.10-linux-glibc.tsv vs out/pypy-3.11.17-linux-glibc.tsv: 4629 cases differ
+   cdf: 800 (e.g. cdf:0000)
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 40 (e.g. upper_by_sub:0002)
+-- out/cpython-3.14.10-linux-glibc.tsv vs out/cpython-3.12.16-linux-glibc.tsv: 835 cases differ
+   cdf: 800 (e.g. cdf:0000)
+   upper_by_sub: 35 (e.g. upper_by_sub:0002)
+-- out/cpython-3.14.10-linux-glibc.tsv vs out/cpython-3.13.18-linux-glibc.tsv: 835 cases differ
+   cdf: 800 (e.g. cdf:0000)
+   upper_by_sub: 35 (e.g. upper_by_sub:0002)
+-- out/pypy-3.12.15-linux-glibc.tsv vs out/cpython-3.11.18-linux-glibc.tsv: 3527 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/pypy-3.12.15-linux-glibc.tsv vs out/pypy-3.11.17-linux-glibc.tsv: 0 cases differ
+-- out/pypy-3.12.15-linux-glibc.tsv vs out/cpython-3.12.16-linux-glibc.tsv: 3800 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/pypy-3.12.15-linux-glibc.tsv vs out/cpython-3.13.18-linux-glibc.tsv: 3800 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/cpython-3.11.18-linux-glibc.tsv vs out/pypy-3.11.17-linux-glibc.tsv: 3527 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/cpython-3.11.18-linux-glibc.tsv vs out/cpython-3.12.16-linux-glibc.tsv: 273 cases differ
+   sum: 273 (e.g. sum:0002)
+-- out/cpython-3.11.18-linux-glibc.tsv vs out/cpython-3.13.18-linux-glibc.tsv: 273 cases differ
+   sum: 273 (e.g. sum:0002)
+-- out/pypy-3.11.17-linux-glibc.tsv vs out/cpython-3.12.16-linux-glibc.tsv: 3800 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/pypy-3.11.17-linux-glibc.tsv vs out/cpython-3.13.18-linux-glibc.tsv: 3800 cases differ
+   erf: 334 (e.g. erf:0006)
+   erfc: 1594 (e.g. erfc:0000)
+   erfc_z: 794 (e.g. erfc_z:0000)
+   half_erfc_z: 794 (e.g. half_erfc_z:0000)
+   sum: 273 (e.g. sum:0002)
+   upper_by_sub: 11 (e.g. upper_by_sub:0009)
+-- out/cpython-3.12.16-linux-glibc.tsv vs out/cpython-3.13.18-linux-glibc.tsv: 0 cases differ
