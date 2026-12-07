@@ -17,11 +17,12 @@ F = {"cdf": lambda x: mpmath.ncdf(x), "erfc_z": mpmath.erfc, "half_erfc_z": lamb
      "erf": mpmath.erf, "erfc": mpmath.erfc, "cbrt": lambda x: mpmath.sign(x) * mpmath.cbrt(abs(x)), "lgamma": lambda x: mpmath.log(abs(mpmath.gamma(x))),
      "gamma": mpmath.gamma, "expm1": mpmath.expm1, "log1p": mpmath.log1p, "sinh": mpmath.sinh, "atanh": mpmath.atanh,
      "sqrt": mpmath.sqrt, "pow": mpmath.power, "atan2": mpmath.atan2, "hypot": mpmath.hypot, "sum": lambda *a: mpmath.fsum(a)}
-with open("inputs.tsv") as f, open("refs.tsv", "w") as o:
-    o.write("# case_id\tnearest double (mpmath 200 bits on exact inputs)\n")
-    for line in f:
-        if line.startswith("#"): continue
-        cid, op, a = line.rstrip("\n").split("\t")
-        if op not in F: continue
-        args = [mpf(float.fromhex(h)) for h in a.split(",")]
-        o.write(f"{cid}\t{near(F[op](*args))}\n")
+if __name__ == "__main__":
+    with open("inputs.tsv") as f, open("refs.tsv", "w") as o:
+        o.write("# case_id\tnearest double (mpmath 200 bits on exact inputs)\n")
+        for line in f:
+            if line.startswith("#"): continue
+            cid, op, a = line.rstrip("\n").split("\t")
+            if op not in F: continue
+            args = [mpf(float.fromhex(h)) for h in a.split(",")]
+            o.write(f"{cid}\t{near(F[op](*args))}\n")
