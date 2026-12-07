@@ -5,7 +5,10 @@ mpmath.mp.prec = 200
 def mpf(x): return mpmath.mpf(x)          # exact: a double converts to mpf without rounding at 200 bits
 def near(v):
     try:
-        f = float(v)                      # mpmath rounds to nearest double
+        if v != 0 and abs(v) < mpmath.ldexp(1, -1022):
+            # subnormal range: float(v) rounds to 53 bits first, then to the subnormal grid (double rounding, fixed 07.12)
+            return math.ldexp(int(mpmath.nint(v * mpmath.ldexp(1, 1074))), -1074).hex()
+        f = float(v)                      # normal range: mpmath rounds to nearest double
         return f.hex() if math.isfinite(f) else "none"
     except (OverflowError, ValueError, TypeError): return "none"
 F = {"cdf": lambda x: mpmath.ncdf(x), "erfc_z": mpmath.erfc, "half_erfc_z": lambda z: mpmath.erfc(z) / 2,

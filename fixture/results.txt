@@ -6,7 +6,7 @@
   cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
   cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
   erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
-  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
@@ -36,7 +36,7 @@
   cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
   cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
   erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
-  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
@@ -66,7 +66,7 @@
   cdf                n=  800 not_nearest=  800 err/out_of_range=   0 max_ulp=4.35772e+18 cdf:0085
   cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
   erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
-  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
@@ -96,7 +96,7 @@
   cdf                n=  800 not_nearest=  796 err/out_of_range=   0 max_ulp=1499 cdf:0742
   cos                n= 2000 not_nearest=    2 err/out_of_range=   0 max_ulp=1 cos:1043
   erf                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
-  erfc               n= 2000 not_nearest=    1 err/out_of_range=   0 max_ulp=1 erfc:0380
+  erfc               n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   erfc_z             n=  800 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   exp                n= 2000 not_nearest=    0 err/out_of_range=   0 max_ulp=0 
   expm1              n= 2000 not_nearest=  110 err/out_of_range=   0 max_ulp=1 expm1:0017
