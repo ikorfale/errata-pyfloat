@@ -23,6 +23,8 @@ for n, want in witnesses:
     # control: plain float(mpf) double-rounds on the first three
     naive = round(Fraction(float(mpmath.mpf(n) * mpmath.ldexp(1, -1074 - 55))) / Fraction(1, 1 << 1074))
     ok = got == want == exact_quanta(n)
+    if n in ((1 << 54) + 1, 3 * (1 << 54) - 1, 3 * (1 << 54) - 3):
+        ok = ok and naive != want    # pinned positive control: the legacy path must still fail here
     fails += not ok
     print(f"{'ok  ' if ok else 'FAIL'} n={n} exact={exact_quanta(n)} near={got} float(mpf)={naive}")
 
