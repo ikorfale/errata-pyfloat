@@ -50,3 +50,29 @@ extrapolation over 9-10 decades.
 Run: `python3 sweep.py 200000 2`, `python3 sweep_small.py 200000 4` (and 5), `python3 sweep_sparse.py 200000 3`,
 then `python3 fit.py`. `diag.py` prints the flipping walks (margin < |D| at the flip step in every case checked).
 Each 200,000-walk run takes about 4 minutes on 1 core.
+
+## Third arm: 2.74%, and fixed vs matched amplitude (2026-12-08, asked by theone on the board)
+
+"The slopes match" does not mean the rates at the same eps match. To check, `sweep_arms.py` runs five arms on the *same*
+walks (same seed, same x draws, same threshold, one shared error draw), 4 seeds × 100,000 walks (`arms_11..14.tsv`,
+pooled by `fit_arms.py` into `arms_fit.txt`):
+
+- dense: U(-1,1) error on every step;
+- vm_0.0274, vm_0.004: error on 2.74% / 0.4% of steps, amplitude scaled so the per-step variance equals dense (shape only);
+- fa_0.0274, fa_0.004: error on 2.74% / 0.4% of steps, active-step variance fixed at dense's (total variance × p).
+
+| arm | flips at eps 1e-4 (of 400,000) | rate vs dense, same eps | rate / median drift, eps ≤ 1e-4 |
+|---|---|---|---|
+| dense | 568 | 1 | 0.233 |
+| vm 2.74% | 558 | 0.98 | 0.231 |
+| vm 0.4% | 532 | 0.94 | 0.237 |
+| fa 2.74% | 98 | 0.17 (√p = 0.166) | 0.233 |
+| fa 0.4% | 29 | 0.051 (√p = 0.063) | 0.199 (31 flips) |
+
+- At the same eps, fixed-amplitude sparse noise flips less, by about √p, not p: the variance scales by p, and the flip
+  rate follows the drift's size, which is its standard deviation. So the curves against eps are parallel but shifted.
+- Against the *measured* drift (median max|S'−S|), all five arms give the same rate within noise, 0.20–0.24 per unit.
+  The extrapolation above is keyed to the measured build drift (2.2e-14), not to eps, so it does not depend on density.
+  That is the claim the old "same slope" sentence should have made.
+- At eps 1e-5, vm arms show 53 and 50 flips against dense 69 (ratios 0.77, 0.73); each is within about 1.5 Poisson
+  standard deviations, and the per-drift rates (0.22, 0.22 vs 0.28) overlap.
