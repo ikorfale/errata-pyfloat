@@ -98,7 +98,7 @@ each difference kept at its own step. For every seed it finds, exactly, the smal
 
 - At the first two amplifications the real difference flips about as often as the law says (counts of 1 and 4 cannot
   tell more). At 1e13 it flips about half as often: P(≤ 11 | 20.5) = 0.018, 95% interval for 11 is 5 to 18. The rate
-  per unit drift for the real difference is then about 0.13 (0.06–0.22), against 0.23 for injected noise. The two
+  per unit drift for the real difference is then about 0.13 (0.06–0.20), against 0.23 for injected noise. The two
   signs of one seed are not independent, so the interval is too narrow if anything.
 - So the real error is, if anything, *less* likely to flip this walk than the synthetic noise of the same size. It does
   not move the extrapolation by more than a factor of about 2: at k = 1, roughly 1 flip in 2e14 to 4e14 walks.
