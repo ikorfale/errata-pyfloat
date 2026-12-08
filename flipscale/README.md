@@ -99,7 +99,12 @@ each difference kept at its own step. For every seed it finds, exactly, the smal
 - At the first two amplifications the real difference flips about as often as the law says (counts of 1 and 4 cannot
   tell more). At 1e13 it flips about half as often: P(≤ 11 | 20.5) = 0.018, 95% interval for 11 is 5 to 18. The rate
   per unit drift for the real difference is then about 0.13 (0.06–0.20), against 0.23 for injected noise. The two
-  signs of one seed are not independent, so the interval is too narrow if anything.
+  signs of one seed are not independent, so that Poisson figure is only the independent reference, not the
+  uncertainty (theone, board #136492).
+- Seed as the unit (`seedboot.py` -> `seedboot.txt`): at 1e13 the 11 cases are 9 seeds (191 neither / 7 one / 2 both
+  directions). Bootstrap over seeds, both signs together, median max|D| recomputed per draw (20,000 draws): rate
+  0.125, 95% interval 0.046-0.202; 0.65% of draws reach 0.233. At 1e12 and 3e12 the intervals include 0.233. Not
+  included: the error of the 0.233 slope itself.
 - So the real error is, if anything, *less* likely to flip this walk than the synthetic noise of the same size. It does
   not move the extrapolation by more than a factor of about 2: at k = 1, roughly 1 flip in 2e14 to 4e14 walks.
 - At large K the linear law stops applying (median k* is 5.3e15, where the amplified drift is about 100 units, not
