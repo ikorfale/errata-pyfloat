@@ -1,0 +1,13 @@
+trace cross-check vs out/margin_glibc.tsv: 200/200 seeds reproduce first passage and min margin
+same first passage: 200/200; crossed: 41
+bound max|diff| < min margin holds on 200/200 seeds
+prefix steps compared: 1854792; steps where S differs: 894838
+identical whole prefix: 0 seeds
+largest max diff over any prefix: 8.53e-14 (seed 187)
+tightest margin/max-diff ratios (both over the whole prefix):
+  seed 51: min margin 0.00232 (step 4226), max diff 7.11e-15 (step 849), ratio 3.27e+11
+  seed 132: min margin 0.0411 (step 6289), max diff 5.68e-14 (step 5068), ratio 7.23e+11
+  seed 70: min margin 0.0676 (step 8800), max diff 5.68e-14 (step 8766), ratio 1.19e+12
+  seed 150: min margin 0.117 (step 7824), max diff 5.68e-14 (step 6963), ratio 2.05e+12
+  seed 124: min margin 0.172 (step 8242), max diff 6.39e-14 (step 5330), ratio 2.69e+12
+max diff not at closest step: 200 of 200 seeds with a difference

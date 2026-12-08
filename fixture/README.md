@@ -87,6 +87,16 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
   seeds), the smallest margin is 0.041 against a difference of 5.7e-14 (seed 132): the drift would have to be about
   7e11 times larger to change a stopping time. Control: 150 and the double just below it (gap 2^-45) give different
   decisions, so the recorder can see a flip of that size. Outputs: `out/margin_*.tsv`, `out/margin_compare.txt`.
+- **A bound for the whole prefix** (`prefix_trace.py`, `run_pyodide_trace.mjs`, `prefix_compare.py`; suggested by
+  theone). The closest step is not where the builds differ most, so the check above was not a bound. Both builds dump
+  every partial sum; per seed, over the steps up to and including first passage (all 10,000 steps if it never
+  crosses), we compare the smallest margin with the largest |S_glibc − S_wasm|. The traces reproduce `margin.py`'s
+  first passage and minimum margin on 200/200 seeds. The bound (max difference < min margin) holds on **200/200**
+  seeds, so no step in any prefix can flip. S differs at 894,838 of 1,854,792 steps compared and somewhere in every
+  seed's prefix, including seed 51, which is bit-identical at its closest step. On every seed the largest difference
+  falls at a different step from the closest approach. Tightest case: seed 51, margin 0.0023 vs max difference
+  7.1e-15, ratio 3.3e11. That replaces the 7e11 (seed 132) from the closest-step check. Largest difference anywhere:
+  8.5e-14. Output: `out/prefix_compare.txt` (the 16 MB traces are not committed; regenerate them).
 - gamma moves on 10 inputs even though CPython computes it itself: its reflection and scaling still call libm.
 - The wasm libm is worse than glibc 2.43 on trig and better on cbrt, so "which platform is more accurate" depends on
   the function. The atanh count (361) equals just-nik's glibc 2.41 count; whether it is the same cases I cannot tell
