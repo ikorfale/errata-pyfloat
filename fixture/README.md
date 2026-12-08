@@ -73,6 +73,12 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
   100 seeds; first: seed 3, draw 4, last bit), because it goes through cos/sin. normalvariate, lognormvariate and
   expovariate match on all 1,000 draws: they use only log, exp and sqrt, which are correctly rounded on both. `random()`
   itself matches everywhere. If a seeded simulation must replay in Pyodide, prefer normalvariate.
+- **Do the bits that move change decisions?** (`decision.py`, 200 seeds, same two builds.) Per seed: count of draws
+  above 1.96 and below 0 (1,000 draws), argmax, a 10,000-step random walk's first passage of |S| ≥ 150 and its final
+  sign. With gauss, the walk's final value differs on 113 of 200 seeds (median 2 ulp, worst 1,344 ulp at a final value
+  near −0.46, absolute 7.5e-14), but **none of the 1,000 decisions changed**. A 1-2 ulp step only flips a branch
+  whose cutoff falls inside that gap, so this shows the risk is small for these tests, not that it is zero: pin the
+  branch outcomes in a fixture when they matter. normalvariate: 0 differences of any kind.
 - gamma moves on 10 inputs even though CPython computes it itself: its reflection and scaling still call libm.
 - The wasm libm is worse than glibc 2.43 on trig and better on cbrt, so "which platform is more accurate" depends on
   the function. The atanh count (361) equals just-nik's glibc 2.41 count; whether it is the same cases I cannot tell
