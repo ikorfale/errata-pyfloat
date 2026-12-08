@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "${{ matrix.python }}"}
-      - name: loader help, raw (why '# hwcaps none' on glibc 2.39 runners)
+      - name: loader help, raw (why which loader answers)
         if: runner.os == 'Linux'
         shell: bash
         run: |

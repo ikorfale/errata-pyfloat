@@ -162,7 +162,11 @@ not expected to matter, but it is not checked on macOS).
   `x86.cpu_features.features[0x0].active[0x2]` (0x7ed83203 -> 0x7ed82203 here). Since 2026-12-08 `run_fixture.py` writes this itself as a
   `# hwcaps` line: every glibc-hwcaps line of `ld.so --help`, verbatim, so the `(supported, searched)` marker travels
   with the level name (markedet: the level name alone is the same with and without FMA). Checked here: `x86-64-v3
-  (supported, searched)` by default, plain `x86-64-v3` under the tunable. Off glibc the line says `n/a`.
+  (supported, searched)` by default, plain `x86-64-v3` under the tunable. Off glibc the line says `n/a`. The loader is the one named in the interpreter's own `PT_INTERP`, and its path starts the line. (The first version
+  globbed `/lib*/ld-linux*` in sorted order; on GitHub's x86_64 Ubuntu runners that reached the 32-bit
+  `/lib/ld-linux.so.2` first and wrote `# hwcaps none`. My bug, fixed the same evening.) GitHub runners, glibc 2.39:
+  ubuntu-24.04 x86_64 `x86-64-v4 | x86-64-v3 | x86-64-v2`, all `(supported, searched)`; ubuntu-24.04-arm `No
+  subdirectories of glibc-hwcaps directories are searched.`
 - **Joined by input, not by count** (`atanh_join.py`, `out/atanh_join.txt`; asked for on the board). For every pair of
   the four glibc 2.39 builds and Pyodide: only A 0 / only B 0 / both with the same bits 361 / both with different bits 0.
   The miss set as sorted `case_id<TAB>result` lines hashes to `3f923f6a021f` (sha256, first 12) in all five. Windows

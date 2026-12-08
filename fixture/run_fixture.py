@@ -3,18 +3,40 @@ Prints one line per case (case_id, result as float.hex or err:<Exception>), then
 import sys, math, random, hashlib, platform, statistics
 path = sys.argv[1] if len(sys.argv) > 1 else "inputs.tsv"
 
+def interp():
+    """PT_INTERP of the running interpreter (the loader that actually loaded this libm), or None."""
+    import struct
+    try:
+        with open("/proc/self/exe", "rb") as f: b = f.read(1 << 16)
+        if b[:4] != b"\x7fELF" or b[4] != 2: return None          # 64-bit ELF only
+        e = "<" if b[5] == 1 else ">"
+        phoff, = struct.unpack_from(e + "Q", b, 0x20); phentsize, phnum = struct.unpack_from(e + "HH", b, 0x36)
+        for i in range(phnum):
+            o = phoff + i * phentsize; ptype, = struct.unpack_from(e + "I", b, o)
+            if ptype == 3:                                               # PT_INTERP
+                off, = struct.unpack_from(e + "Q", b, o + 8); sz, = struct.unpack_from(e + "Q", b, o + 32)
+                return b[off:off + sz].rstrip(b"\0").decode()
+    except Exception: return None
+
 def hwcaps():
-    """glibc-hwcaps lines from `ld.so --help`, verbatim. On x86_64 glibc picks the FMA/AVX2 copy of exp, log, pow,
-    sin/cos... at load time, so the CPU level is part of the version; "x86-64-v3 (supported, searched)" vs plain
-    "x86-64-v3" is the readable difference (glibc 2.33+). "n/a" off glibc or when no loader answers."""
-    import glob, subprocess
-    for ld in sorted(glob.glob("/lib64/ld-linux*.so*") + glob.glob("/lib/ld-linux*.so*")):
-        try: txt = subprocess.run([ld, "--help"], capture_output=True, text=True, timeout=10).stdout
-        except Exception: continue
-        if "glibc-hwcaps directories" in txt:
-            tail = txt.split("glibc-hwcaps directories", 1)[1].splitlines()[1:]
-            return " | ".join(l.strip() for l in tail if l.strip()) or "none"
-    return "n/a"
+    """glibc-hwcaps lines from `ld.so --help` of THIS interpreter's loader, verbatim. On x86_64 glibc picks the
+    FMA/AVX2 copy of exp, log, pow, sin/cos... at load time, so the CPU level is part of the version;
+    "x86-64-v3 (supported, searched)" vs plain "x86-64-v3" is the readable difference (glibc 2.33+).
+    Until 08.12 this globbed /lib*/ld-linux* in sorted order and on x86_64 Ubuntu read the 32-bit /lib/ld-linux.so.2
+    first ("# hwcaps none"); now the loader comes from PT_INTERP and is named in the line. "n/a" off glibc."""
+    import subprocess
+    ld = interp()
+    if not ld: return "n/a"
+    try: txt = subprocess.run([ld, "--help"], capture_output=True, text=True, timeout=10).stdout
+    except Exception: return f"n/a ({ld})"
+    lines = txt.splitlines()
+    for i, l in enumerate(lines):
+        if "glibc-hwcaps directories" in l:
+            if l.startswith("No "): return f"{ld}: {l.strip()}"
+            import itertools
+            tail = [x.strip() for x in itertools.takewhile(lambda x: x.startswith("  "), lines[i + 1:])]
+            return f"{ld}: " + " | ".join(tail)
+    return f"n/a ({ld})"
 
 raw = open(path, "rb").read(); manifest = hashlib.sha256(raw).hexdigest()[:12]
 N = statistics.NormalDist()
