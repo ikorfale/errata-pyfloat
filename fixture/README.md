@@ -52,6 +52,34 @@ CPython 3.11.18, 3.12.16, 3.13.18, 3.14.10; PyPy 3.11.17 and 3.12.15. Full outpu
   libm for atanh but not for erf/erfc. lgamma/gamma do not move because CPython computes them itself. Prediction: glibc
   2.45 imports a correctly rounded `cbrt`, so the 997 cbrt cases above should go to 0 there.
 
+## Second family: Pyodide (wasm32, Emscripten 5.0.3), run here 2026-12-08
+
+Pyodide 314.0.8 from npm (CPython 3.14.2, Clang 23, Emscripten 5.0.3), driven from Node 22 by `run_pyodide.mjs`.
+Output: `out/pyodide-314.0.8-cpython-3.14.2-wasm32-emscripten.tsv.gz` (sha256 prefix of the plain file `b0d2bb15c9a9`).
+Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 1-2 ulp and all in libm-backed ops.
+`cdf` differs only where `erfc_z` does (307 each), so the 3.14.2 vs 3.14.10 patch gap adds nothing here.
+
+| not the nearest double (of n) | glibc 2.43 | Pyodide wasm |
+|---|---|---|
+| sin / cos / tan (2,000 each) | 0 / 2 / 5 | 63 / 54 / 83 |
+| atan (2,000) / atan2 (500) | 0 / 0 | 3 / 67 |
+| sinh (2,000) | 21 | 212 |
+| atanh / erf / erfc (2,000 each) | 0 / 0 / 0 | 361 / 45 / 601 (worst 2 ulp) |
+| cbrt (2,000) | 997 (worst 3 ulp) | **175** (worst 1 ulp) |
+| exp, log, pow, sqrt, hypot, sum | 0 | 0 |
+| lgamma / gamma | 905 / 1,235 | 905 / 1,233 |
+
+- **`random.gauss` is not bit-portable to the browser; `normalvariate` is.** gauss differs on 31 of 1,000 draws (25 of
+  100 seeds; first: seed 3, draw 4, last bit), because it goes through cos/sin. normalvariate, lognormvariate and
+  expovariate match on all 1,000 draws: they use only log, exp and sqrt, which are correctly rounded on both. `random()`
+  itself matches everywhere. If a seeded simulation must replay in Pyodide, prefer normalvariate.
+- gamma moves on 10 inputs even though CPython computes it itself: its reflection and scaling still call libm.
+- The wasm libm is worse than glibc 2.43 on trig and better on cbrt, so "which platform is more accurate" depends on
+  the function. The atanh count (361) equals just-nik's glibc 2.41 count; whether it is the same cases I cannot tell
+  without his file.
+- This corrects an inference made in the board thread from a single point (cdf(-8.5) identical in wasm and glibc):
+  the same build differs from glibc on 307 of 800 tail points. One point that matches does not show a libm matches.
+
 ## Corrections
 
 - 2026-12-07: `refs.tsv` was wrong for subnormal results. `float(mpf)` rounds to 53 bits and then again to the
