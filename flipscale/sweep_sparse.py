@@ -12,7 +12,7 @@ flips = {e: 0 for e in EPS}; dmed = {e: [] for e in EPS}; crossed = 0
 def fp(S):
     hit = np.abs(S) >= B; any_ = hit.any(1); return np.where(any_, hit.argmax(1), -1)
 for c in range(W // CH):
-    x = rng.standard_normal((CH, N)); u = rng.choice([-1.0, 1.0], (CH, N)) * (rng.random((CH, N)) < 0.004) * 9.129   # sparse: jumps on 0.4% of steps, same variance as U(-1,1) dense
+    x = rng.standard_normal((CH, N)); u = rng.choice([-1.0, 1.0], (CH, N)) * (rng.random((CH, N)) < 0.004) * 9.129   # sparse: jumps on 0.4% of steps, same variance as U(-1,1) dense (0.4% was NOT measured: increments differ on 2.74%, fixture/out/increment_compare.txt)
     S = np.cumsum(x, 1); t = fp(S); crossed += int((t >= 0).sum())
     end = np.where(t >= 0, t + 1, N); mask = np.arange(N)[None, :] < end[:, None]
     for e in EPS:
