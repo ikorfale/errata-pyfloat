@@ -1,0 +1,2 @@
+glibc 2.39 s_cbrt.c, nofma: equals x86_64 runner on 2000/2000, arm64 runner on 1606/2000
+glibc 2.39 s_cbrt.c, fma  : equals x86_64 runner on 1606/2000, arm64 runner on 2000/2000

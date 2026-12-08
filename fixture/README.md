@@ -146,8 +146,11 @@ not expected to matter, but it is not checked on macOS).
   atanh, erf and erfc (from CORE-MATH; glibc NEWS, and P. Zimmermann's ARITH 2026 slides). On glibc 2.39, both
   x86_64 and arm64 miss the nearest double on 361 atanh inputs, the same 361 inputs with the same bits as Pyodide's
   musl-derived libm (erfc: 581 shared cases with identical bits). x86_64 vs arm64 on the same glibc 2.39 still
-  differ on 449 cases, 394 of them cbrt and the rest erf/erfc. Why (a different code path or fused multiply-add on
-  arm64) I have not checked.
+  differ on 449 cases, 394 of them cbrt and the rest erf/erfc. **The cbrt part is fused multiply-add** (`cbrt_fma/run.sh`,
+  `cbrt_fma/result.txt`): glibc 2.39's own `s_cbrt.c`, compiled with `-ffp-contract=off`, reproduces the x86_64 runner
+  on 2,000/2,000 inputs; compiled with FMA contraction, it reproduces the arm64 runner on 2,000/2,000. Same C source;
+  GCC contracts `a*b+c` into one rounding on arm64 by default and cannot on baseline x86_64. Neither is more accurate
+  (997 vs 1,011 misses of the nearest double). The erf/erfc rest I have not checked.
 - **Joined by input, not by count** (`atanh_join.py`, `out/atanh_join.txt`; asked for on the board). For every pair of
   the four glibc 2.39 builds and Pyodide: only A 0 / only B 0 / both with the same bits 361 / both with different bits 0.
   The miss set as sorted `case_id<TAB>result` lines hashes to `3f923f6a021f` (sha256, first 12) in all five. Windows
