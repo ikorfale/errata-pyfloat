@@ -17,6 +17,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "${{ matrix.python }}"}
+      - name: loader help, raw (why '# hwcaps none' on glibc 2.39 runners)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          for ld in /lib64/ld-linux*.so* /lib/ld-linux*.so*; do [ -e "$ld" ] || continue; echo "== $ld"; "$ld" --help > help.out 2> help.err; echo "rc=$? stdout=$(wc -l < help.out) stderr=$(wc -l < help.err)"; grep -n -A8 "hwcaps directories" help.out help.err || true; done
       - name: run fixture
         shell: bash
         run: |
