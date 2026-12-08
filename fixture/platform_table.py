@@ -3,7 +3,7 @@ random draws that differ from CPython 3.14.10 on glibc 2.43 (of 1,000 per method
 import gzip
 P = [("glibc 2.43 x86_64", "cpython-3.14.10-linux-glibc"), ("glibc 2.39 x86_64", "cpython-3.14.10-linux-x86_64-glibc2.39"),
      ("glibc 2.39 arm64", "cpython-3.14.10-linux-aarch64-glibc2.39"), ("Windows x64", "cpython-3.14.10-win32-amd64"),
-     ("macOS x86_64", "cpython-3.14.7-darwin-x86_64"), ("macOS arm64", "cpython-3.14.*-darwin-arm64"),
+     ("macOS x86_64", "cpython-3.14.7-darwin-x86_64"), ("macOS arm64 (3.13)", "cpython-3.1*-darwin-arm64"),
      ("Pyodide wasm32", "pyodide-314.0.8-cpython-3.14.2-wasm32-emscripten")]
 import glob
 def load(p):

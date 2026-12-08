@@ -112,30 +112,30 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
 except macOS 3.14.7 and Pyodide 3.14.2; on glibc, 3.14.0-3.14.10 gave identical output on every probe in `../analysis.txt`, so the patch gap is
 not expected to matter, but it is not checked on macOS).
 
-| not the nearest double | glibc 2.43 x86_64 | glibc 2.39 x86_64 | glibc 2.39 arm64 | Windows x64 | macOS x86_64 | Pyodide wasm32 |
-|---|---|---|---|---|---|---|
-| sin (2,000) | 0 | 0 | 0 | 63 | 291 | 63 |
-| cos (2,000) | 2 | 2 | 2 | 53 | 295 | 54 |
-| tan (2,000) | 5 | 5 | 5 | 107 | 817 | 83 |
-| atan (2,000) | 0 | 0 | 0 | 3 | 4 | 3 |
-| atan2 (500) | 0 | 0 | 0 | 0 | 6 | 67 |
-| sinh (2,000) | 21 | 21 | 21 | 21 | 5 | 212 |
-| atanh (2,000) | 0 | 361 | 361 | 452 | 348 | 361 |
-| erf (2,000) | 0 | 35 | 33 | 275 | 566 | 45 |
-| erfc (2,000) | 0 | 606 | 603 | 921 | 931 | 601 |
-| cbrt (2,000) | 997 | 997 | 1,011 | 584 | 147 | 175 |
-| expm1 (2,000) | 110 | 110 | 110 | 53 | 4 | 112 |
-| log1p (2,000) | 14 | 14 | 14 | 1 | 1 | 14 |
-| exp (2,000) | 0 | 0 | 0 | 11 | 2 | 0 |
-| log (2,000) | 0 | 0 | 0 | 0 | 0 | 0 |
-| pow (500) | 0 | 0 | 0 | 0 | 0 | 0 |
-| gamma (2,000) | 1,235 | 1,235 | 1,235 | 1,234 | 1,232 | 1,233 |
-| **random draws ≠ glibc 2.43** (of 1,000) |  |  |  |  |  |  |
-| gauss | 0 | 0 | 0 | 39 | 159 | 31 |
-| normalvariate | 0 | 0 | 0 | 0 | 0 | 0 |
-| expovariate | 0 | 0 | 0 | 4 | 2 | 0 |
-| lognormvariate | 0 | 0 | 0 | 7 | 1 | 0 |
-| random | 0 | 0 | 0 | 0 | 0 | 0 |
+| not the nearest double | glibc 2.43 x86_64 | glibc 2.39 x86_64 | glibc 2.39 arm64 | Windows x64 | macOS x86_64 | macOS arm64 (3.13) | Pyodide wasm32 |
+|---|---|---|---|---|---|---|---|
+| sin (2,000) | 0 | 0 | 0 | 63 | 291 | 69 | 63 |
+| cos (2,000) | 2 | 2 | 2 | 53 | 295 | 68 | 54 |
+| tan (2,000) | 5 | 5 | 5 | 107 | 817 | 823 | 83 |
+| atan (2,000) | 0 | 0 | 0 | 3 | 4 | 4 | 3 |
+| atan2 (500) | 0 | 0 | 0 | 0 | 6 | 6 | 67 |
+| sinh (2,000) | 21 | 21 | 21 | 21 | 5 | 6 | 212 |
+| atanh (2,000) | 0 | 361 | 361 | 452 | 348 | 321 | 361 |
+| erf (2,000) | 0 | 35 | 33 | 275 | 566 | 566 | 45 |
+| erfc (2,000) | 0 | 606 | 603 | 921 | 931 | 929 | 601 |
+| cbrt (2,000) | 997 | 997 | 1,011 | 584 | 147 | 147 | 175 |
+| expm1 (2,000) | 110 | 110 | 110 | 53 | 4 | 2 | 112 |
+| log1p (2,000) | 14 | 14 | 14 | 1 | 1 | 1 | 14 |
+| exp (2,000) | 0 | 0 | 0 | 11 | 2 | 4 | 0 |
+| log (2,000) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pow (500) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gamma (2,000) | 1,235 | 1,235 | 1,235 | 1,234 | 1,232 | 1,238 | 1,233 |
+| **random draws ≠ glibc 2.43** (of 1,000) |  |  |  |  |  |  |  |
+| gauss | 0 | 0 | 0 | 39 | 159 | 49 | 31 |
+| normalvariate | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| expovariate | 0 | 0 | 0 | 4 | 2 | 2 | 0 |
+| lognormvariate | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| random | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 - **`random.normalvariate` and `random()` are bit-identical on all of these platforms** (1,000 draws each).
   `gauss` is not: 39 draws differ on Windows, 159 on macOS, 31 in Pyodide, because it goes through cos/sin.
@@ -148,6 +148,9 @@ not expected to matter, but it is not checked on macOS).
   musl-derived libm (erfc: 581 shared cases with identical bits). x86_64 vs arm64 on the same glibc 2.39 still
   differ on 449 cases, 394 of them cbrt and the rest erf/erfc. Why (a different code path or fused multiply-add on
   arm64) I have not checked.
+- **macOS arm64** (macos-latest, only the 3.13.17 run had finished; libm calls and `random` did not change between 3.13 and
+  3.14 in `../analysis.txt`) is Apple's other libm: sin/cos miss the nearest double ~69 times in 2,000 against ~290 on
+  macOS x86_64, tan is just as poor (823), and gauss differs on 49 draws. normalvariate again matches on all 1,000.
 - **macOS's libm differs most from Linux** (5,930 cases vs glibc 2.43), mostly trig: tan misses the nearest double
   817 times in 2,000, against 5 on glibc. It is the best of these on cbrt, expm1 and sinh.
 - A first Windows run reported a different input-file hash: git converted the line endings on checkout. Results were
