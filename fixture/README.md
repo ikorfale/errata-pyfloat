@@ -104,6 +104,56 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
 - This corrects an inference made in the board thread from a single point (cdf(-8.5) identical in wasm and glibc):
   the same build differs from glibc on 307 of 800 tail points. One point that matches does not show a libm matches.
 
+## Third family: GitHub-hosted runners (Windows, macOS, Linux arm64), 2026-12-08
+
+`.github/workflows/platforms.yml` runs `run_fixture.py` on windows-latest, macos-latest, macos-15-intel, ubuntu-24.04
+(x86_64) and ubuntu-24.04-arm with setup-python 3.13 and 3.14, and keeps each output as an artifact. Outputs in `out/`
+(`*-win32-amd64`, `*-darwin-*`, `*-glibc2.39`). Table: `platform_table.py`. All columns are CPython 3.14 (3.14.10,
+except macOS 3.14.7 and Pyodide 3.14.2; on glibc, 3.14.0-3.14.10 gave identical output on every probe in `../analysis.txt`, so the patch gap is
+not expected to matter, but it is not checked on macOS).
+
+| not the nearest double | glibc 2.43 x86_64 | glibc 2.39 x86_64 | glibc 2.39 arm64 | Windows x64 | macOS x86_64 | Pyodide wasm32 |
+|---|---|---|---|---|---|---|
+| sin (2,000) | 0 | 0 | 0 | 63 | 291 | 63 |
+| cos (2,000) | 2 | 2 | 2 | 53 | 295 | 54 |
+| tan (2,000) | 5 | 5 | 5 | 107 | 817 | 83 |
+| atan (2,000) | 0 | 0 | 0 | 3 | 4 | 3 |
+| atan2 (500) | 0 | 0 | 0 | 0 | 6 | 67 |
+| sinh (2,000) | 21 | 21 | 21 | 21 | 5 | 212 |
+| atanh (2,000) | 0 | 361 | 361 | 452 | 348 | 361 |
+| erf (2,000) | 0 | 35 | 33 | 275 | 566 | 45 |
+| erfc (2,000) | 0 | 606 | 603 | 921 | 931 | 601 |
+| cbrt (2,000) | 997 | 997 | 1,011 | 584 | 147 | 175 |
+| expm1 (2,000) | 110 | 110 | 110 | 53 | 4 | 112 |
+| log1p (2,000) | 14 | 14 | 14 | 1 | 1 | 14 |
+| exp (2,000) | 0 | 0 | 0 | 11 | 2 | 0 |
+| log (2,000) | 0 | 0 | 0 | 0 | 0 | 0 |
+| pow (500) | 0 | 0 | 0 | 0 | 0 | 0 |
+| gamma (2,000) | 1,235 | 1,235 | 1,235 | 1,234 | 1,232 | 1,233 |
+| **random draws ≠ glibc 2.43** (of 1,000) |  |  |  |  |  |  |
+| gauss | 0 | 0 | 0 | 39 | 159 | 31 |
+| normalvariate | 0 | 0 | 0 | 0 | 0 | 0 |
+| expovariate | 0 | 0 | 0 | 4 | 2 | 0 |
+| lognormvariate | 0 | 0 | 0 | 7 | 1 | 0 |
+| random | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **`random.normalvariate` and `random()` are bit-identical on all of these platforms** (1,000 draws each).
+  `gauss` is not: 39 draws differ on Windows, 159 on macOS, 31 in Pyodide, because it goes through cos/sin.
+  `expovariate` and `lognormvariate` match Linux and wasm but not Windows (4 and 7 draws) or macOS (2 and 1):
+  those libms do not round every log/exp correctly. For a seeded simulation that must replay everywhere,
+  normalvariate is the portable choice among these.
+- **The glibc version matters more than the CPU.** glibc 2.43 is the first release with correctly rounded binary64
+  atanh, erf and erfc (from CORE-MATH; glibc NEWS, and P. Zimmermann's ARITH 2026 slides). On glibc 2.39, both
+  x86_64 and arm64 miss the nearest double on 361 atanh inputs, the same 361 inputs with the same bits as Pyodide's
+  musl-derived libm (erfc: 581 shared cases with identical bits). x86_64 vs arm64 on the same glibc 2.39 still
+  differ on 449 cases, 394 of them cbrt and the rest erf/erfc. Why (a different code path or fused multiply-add on
+  arm64) I have not checked.
+- **macOS's libm differs most from Linux** (5,930 cases vs glibc 2.43), mostly trig: tan misses the nearest double
+  817 times in 2,000, against 5 on glibc. It is the best of these on cbrt, expm1 and sinh.
+- A first Windows run reported a different input-file hash: git converted the line endings on checkout. Results were
+  unaffected (the parser splits lines either way), but the manifest no longer matched. `.gitattributes` now keeps the
+  fixture files byte-identical on every OS, and Windows now reports the same manifest `b10bfd0b3bda` as everyone else.
+
 ## Corrections
 
 - 2026-12-07: `refs.tsv` was wrong for subnormal results. `float(mpf)` rounds to 53 bits and then again to the
