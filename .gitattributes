@@ -1,0 +1,4 @@
+# keep fixture bytes identical on every OS (Windows checkout converted CRLF, so the manifest hash differed, 08.12)
+*.tsv -text
+*.py -text
+*.mjs -text
