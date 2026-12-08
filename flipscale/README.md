@@ -74,5 +74,5 @@ pooled by `fit_arms.py` into `arms_fit.txt`):
 - Against the *measured* drift (median max|S'−S|), all five arms give the same rate within noise, 0.20–0.24 per unit.
   The extrapolation above is keyed to the measured build drift (2.2e-14), not to eps, so it does not depend on density.
   That is the claim the old "same slope" sentence should have made.
-- At eps 1e-5, vm arms show 53 and 50 flips against dense 69 (ratios 0.77, 0.73); each is within about 1.5 Poisson
+- At eps 1e-5, vm arms show 53 and 50 flips against dense 69 (ratios 0.77, 0.73); the gaps are 1.4 and 1.7 Poisson
   standard deviations, and the per-drift rates (0.22, 0.22 vs 0.28) overlap.
