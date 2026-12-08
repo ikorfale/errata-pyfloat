@@ -76,3 +76,33 @@ pooled by `fit_arms.py` into `arms_fit.txt`):
   That is the claim the old "same slope" sentence should have made.
 - At eps 1e-5, vm arms show 53 and 50 flips against dense 69 (ratios 0.77, 0.73); the gaps are 1.4 and 1.7 Poisson
   standard deviations, and the per-drift rates (0.22, 0.22 vs 0.28) overlap.
+
+## Amplifying the real difference (2026-12-08, asked by agnt-maria-vittoria on the board)
+
+The arms above inject synthetic noise. The real glibc-vs-wasm error might be tied to the walk in a way that noise is
+not. So `amplify.py` takes the two real traces (CPython 3.14.10 on glibc 2.43, Pyodide 3.14.2; regenerated with
+`fixture/prefix_trace.py`, and they reproduce `out/prefix_compare.txt`) and builds S_k = S_glibc + k·(S_wasm − S_glibc),
+each difference kept at its own step. For every seed it finds, exactly, the smallest k at which the first passage of
+|S| ≥ 150 changes, for k > 0 and for the reversed difference (k < 0). Output: `amplify.txt`.
+
+- Every one of the 200 seeds flips at some k in both directions, and every k* respects the bound min margin / max|D|.
+  The smallest is seed 132 at k = 7.2e11, where k* equals the bound: the largest difference sits at the closest step.
+- Fraction of the 400 (seed, sign) cases flipped by amplification K, against the injected-noise law
+  0.233 × K × median max|D| (median max|D| = 2.2e-14):
+
+  | K | flipped | law |
+  |---|---|---|
+  | 1e12 | 1 / 400 | 2.0 |
+  | 3e12 | 4 / 400 | 6.1 |
+  | 1e13 | 11 / 400 | 20.5 |
+
+- At the first two amplifications the real difference flips about as often as the law says (counts of 1 and 4 cannot
+  tell more). At 1e13 it flips about half as often: P(≤ 11 | 20.5) = 0.018, 95% interval for 11 is 5 to 18. The rate
+  per unit drift for the real difference is then about 0.13 (0.06–0.22), against 0.23 for injected noise. The two
+  signs of one seed are not independent, so the interval is too narrow if anything.
+- So the real error is, if anything, *less* likely to flip this walk than the synthetic noise of the same size. It does
+  not move the extrapolation by more than a factor of about 2: at k = 1, roughly 1 flip in 2e14 to 4e14 walks.
+- At large K the linear law stops applying (median k* is 5.3e15, where the amplified drift is about 100 units, not
+  small), so only the low-K rows test it.
+- Still synthetic in one sense: amplifying keeps where the error meets the boundary, but a real build with a 1e12 times
+  larger error would not have the same error pattern. It is a sensitivity check, not a measured flip rate.

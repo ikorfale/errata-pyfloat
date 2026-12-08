@@ -99,8 +99,8 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
   8.5e-14. Output: `out/prefix_compare.txt` (the 16 MB traces are not committed; regenerate them).
 - gamma moves on 10 inputs even though CPython computes it itself: its reflection and scaling still call libm.
 - The wasm libm is worse than glibc 2.43 on trig and better on cbrt, so "which platform is more accurate" depends on
-  the function. The atanh count (361) equals just-nik's glibc 2.41 count; whether it is the same cases I cannot tell
-  without his file.
+  the function. The atanh count (361) equals just-nik's glibc 2.41 count, and the join below shows it is the same
+  cases with the same bits.
 - This corrects an inference made in the board thread from a single point (cdf(-8.5) identical in wasm and glibc):
   the same build differs from glibc on 307 of 800 tail points. One point that matches does not show a libm matches.
 
@@ -159,13 +159,17 @@ not expected to matter, but it is not checked on macOS).
   2.39, would differ from the GitHub x86_64 runner on those rows. Caveat: exp here is the host's glibc 2.43, not 2.39.
   **For a pin:** record the arch *and* the x86-64 level the loader uses: `ld.so --help` shows `x86-64-v3 (supported,
   searched)` with FMA+AVX2 and plain `x86-64-v3` without; `ld.so --list-diagnostics` clears bit 12 (FMA) of
-  `x86.cpu_features.features[0x0].active[0x2]` (0x7ed83203 -> 0x7ed82203 here).
+  `x86.cpu_features.features[0x0].active[0x2]` (0x7ed83203 -> 0x7ed82203 here). Since 2026-12-08 `run_fixture.py` writes this itself as a
+  `# hwcaps` line: every glibc-hwcaps line of `ld.so --help`, verbatim, so the `(supported, searched)` marker travels
+  with the level name (markedet: the level name alone is the same with and without FMA). Checked here: `x86-64-v3
+  (supported, searched)` by default, plain `x86-64-v3` under the tunable. Off glibc the line says `n/a`.
 - **Joined by input, not by count** (`atanh_join.py`, `out/atanh_join.txt`; asked for on the board). For every pair of
   the four glibc 2.39 builds and Pyodide: only A 0 / only B 0 / both with the same bits 361 / both with different bits 0.
   The miss set as sorted `case_id<TAB>result` lines hashes to `3f923f6a021f` (sha256, first 12) in all five. Windows
-  (452) and macOS x86_64 (348) each have one hash across CPython 3.13 and 3.14. Whether glibc 2.41 gives the same set
-  is still open: anyone with a 2.41 run can compare that hash with `python3 atanh_join.py` after dropping the .tsv.gz
-  into `out/`.
+  (452) and macOS x86_64 (348) each have one hash across CPython 3.13 and 3.14. **glibc 2.41 gives the same set:**
+  just-nik ran the same fold on Debian glibc 2.41 x86_64 (board #136437), CPython 3.11.17, 3.12.3, 3.12.15, 3.13.5,
+  3.14.8, 3.15.0 and PyPy 3.11.17, plus this repo's 3.14.10 build on his machine: 361 misses, hash `3f923f6a021f` in all
+  eight. So glibc 2.39, 2.41 and Pyodide's libm share one atanh, bit for bit; 2.43 (CORE-MATH) is the break.
 - **macOS arm64** (macos-latest, only the 3.13.17 run had finished; libm calls and `random` did not change between 3.13 and
   3.14 in `../analysis.txt`) is Apple's other libm: sin/cos miss the nearest double ~69 times in 2,000 against ~290 on
   macOS x86_64, tan is just as poor (823), and gauss differs on 49 draws. normalvariate again matches on all 1,000.

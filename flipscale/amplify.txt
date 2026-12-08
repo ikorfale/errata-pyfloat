@@ -1,0 +1,25 @@
+seeds 200; crossed 41; median max|D| on prefix 2.2e-14
+seeds where some k changes first passage: +k 200, -k 200, either 200
+check: k* >= min margin / max|D| on 200/200 seeds
+smallest k* (either sign):
+  seed 132: k* 7.23e+11 (+k 7.23e+11, -k 2.55e+13); margin/maxD bound 7.23e+11; ratio k*/bound 1
+  seed 70: k* 1.19e+12 (+k 6.28e+12, -k 1.19e+12); margin/maxD bound 1.19e+12; ratio k*/bound 1
+  seed 150: k* 2.05e+12 (+k 2.05e+12, -k 1.05e+13); margin/maxD bound 2.05e+12; ratio k*/bound 1
+  seed 109: k* 2.71e+12 (+k 2.71e+12, -k 9.56e+12); margin/maxD bound 2.71e+12; ratio k*/bound 1
+  seed 124: k* 3.02e+12 (+k 3.02e+12, -k 2.34e+15); margin/maxD bound 2.69e+12; ratio k*/bound 1.12
+  seed 89: k* 7.83e+12 (+k 7.83e+12, -k 2.59e+13); margin/maxD bound 7.83e+12; ratio k*/bound 1
+  seed 15: k* 8.47e+12 (+k 1.95e+13, -k 8.47e+12); margin/maxD bound 8.47e+12; ratio k*/bound 1
+  seed 82: k* 8.88e+12 (+k 2.43e+13, -k 8.88e+12); margin/maxD bound 8.88e+12; ratio k*/bound 1
+
+fraction of seeds flipped at amplification K vs injected-noise law 0.233 x K x median max|D|:
+K	flipped(+k)	flipped(-k)	mean	law
+1e+10	0.000	0.000	0.000	0.000
+3e+10	0.000	0.000	0.000	0.000
+1e+11	0.000	0.000	0.000	0.001
+3e+11	0.000	0.000	0.000	0.002
+1e+12	0.005	0.000	0.003	0.005
+3e+12	0.015	0.005	0.010	0.015
+1e+13	0.035	0.020	0.028	0.051
+
+median k* over both signs: 5.29e+15; law predicts 50% flipped at K = 9.76e+13
+real builds: k = 1; smallest k* is 7.23e+11, so no seed flips (consistent with prefix_compare.txt)
