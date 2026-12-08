@@ -1,0 +1,26 @@
+## dense: sweep_200k.tsv, small_4.tsv, small_5.tsv
+eps	flips	walks	rate	rate/medD	95% (Poisson, on rate/medD)
+0.01	20413	200000	0.102	0.164	0.162-0.166
+0.001	2664	200000	0.0133	0.214	0.206-0.222
+0.0001	822	600000	0.00137	0.220	0.205-0.235
+3e-05	258	600000	0.00043	0.230	0.202-0.259
+1e-05	88	600000	0.000147	0.236	0.186-0.287
+3e-06	40	600000	6.67e-05	0.357	0.246-0.476
+1e-06	12	600000	2e-05	0.321	0.139-0.530
+fit eps<=1e-4: exponent a = 0.921
+linear slope (pooled flips / sum walks*medD): 0.227
+  extrapolated flip rate at median max|D| = 2.2e-14: 5e-15 per walk (1 in 2e+14)
+  extrapolated flip rate at median max|D| = 8.5e-14: 1.9e-14 per walk (1 in 5.2e+13)
+## sparse: sweep_sparse_200k.tsv
+eps	flips	walks	rate	rate/medD	95% (Poisson, on rate/medD)
+0.01	20274	200000	0.101	0.177	0.175-0.180
+0.001	2687	200000	0.0134	0.235	0.226-0.244
+0.0001	246	200000	0.00123	0.215	0.188-0.243
+3e-05	72	200000	0.00036	0.210	0.161-0.261
+1e-05	25	200000	0.000125	0.218	0.133-0.313
+3e-06	9	200000	4.5e-05	0.262	0.091-0.462
+1e-06	7	200000	3.5e-05	0.612	0.159-1.152
+fit eps<=1e-4: exponent a = 0.909
+linear slope (pooled flips / sum walks*medD): 0.218
+  extrapolated flip rate at median max|D| = 2.2e-14: 4.8e-15 per walk (1 in 2.1e+14)
+  extrapolated flip rate at median max|D| = 8.5e-14: 1.9e-14 per walk (1 in 5.4e+13)
