@@ -1,0 +1,11 @@
+seeds 200; crossed |S|>=150 41; same first passage 200/200
+identical S at closest step: 122; differing: 78
+closest approach: min margin over seeds = 0.00232392 (seed 51)
+smallest margin/difference ratios (margin, |S_glibc-S_wasm| at that step):
+  seed 132 step 6289 margin 0.0410954 diff 5.68e-14 ratio 7.23e+11
+  seed 70 step 8800 margin 0.067641 diff 5.68e-14 ratio 1.19e+12
+  seed 150 step 7824 margin 0.116553 diff 5.68e-14 ratio 2.05e+12
+  seed 109 step 9922 margin 0.154021 diff 5.68e-14 ratio 2.71e+12
+  seed 124 step 8242 margin 0.171811 diff 5.68e-14 ratio 3.02e+12
+max diff at closest step: 8.53e-14
+argmin step differs between builds: 0

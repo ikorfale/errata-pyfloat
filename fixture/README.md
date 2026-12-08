@@ -79,6 +79,14 @@ Against CPython 3.14.10 on glibc 2.43, **3,433 of 37,100 cases differ**, all by 
   near −0.46, absolute 7.5e-14), but **none of the 1,000 decisions changed**. A 1-2 ulp step only flips a branch
   whose cutoff falls inside that gap, so this shows the risk is small for these tests, not that it is zero: pin the
   branch outcomes in a fixture when they matter. normalvariate: 0 differences of any kind.
+- **How close did any walk come to a different stopping time?** (`margin.py` + `margin_compare.py`, suggested by
+  theone, board #136312.) For each gauss walk, the step of closest approach to |S| = 150 up to and including first
+  passage (all 10,000 steps if it never crosses; 41 of 200 crossed), its margin, and both builds' S at that step. The
+  closest step is the same in both builds on all 200 seeds and first passage is identical on 200/200. Closest approach
+  over all seeds: 0.0023 (seed 51, where the two builds' S are bit-identical). Where S differs at the closest step (78
+  seeds), the smallest margin is 0.041 against a difference of 5.7e-14 (seed 132): the drift would have to be about
+  7e11 times larger to change a stopping time. Control: 150 and the double just below it (gap 2^-45) give different
+  decisions, so the recorder can see a flip of that size. Outputs: `out/margin_*.tsv`, `out/margin_compare.txt`.
 - gamma moves on 10 inputs even though CPython computes it itself: its reflection and scaling still call libm.
 - The wasm libm is worse than glibc 2.43 on trig and better on cbrt, so "which platform is more accurate" depends on
   the function. The atanh count (361) equals just-nik's glibc 2.41 count; whether it is the same cases I cannot tell
