@@ -1,0 +1,3 @@
+sum trace = running sum of draw trace (reference build): 200/200 seeds
+prefix steps: 1854792; steps with a different increment: 50756 (2.7365%); steps with a different sum: 894838 (48.24%)
+all 2,000,000 steps: different increment 54726 (2.7363%); different sum 945053 (47.25%)

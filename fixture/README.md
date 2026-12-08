@@ -148,6 +148,12 @@ not expected to matter, but it is not checked on macOS).
   musl-derived libm (erfc: 581 shared cases with identical bits). x86_64 vs arm64 on the same glibc 2.39 still
   differ on 449 cases, 394 of them cbrt and the rest erf/erfc. Why (a different code path or fused multiply-add on
   arm64) I have not checked.
+- **Joined by input, not by count** (`atanh_join.py`, `out/atanh_join.txt`; asked for on the board). For every pair of
+  the four glibc 2.39 builds and Pyodide: only A 0 / only B 0 / both with the same bits 361 / both with different bits 0.
+  The miss set as sorted `case_id<TAB>result` lines hashes to `3f923f6a021f` (sha256, first 12) in all five. Windows
+  (452) and macOS x86_64 (348) each have one hash across CPython 3.13 and 3.14. Whether glibc 2.41 gives the same set
+  is still open: anyone with a 2.41 run can compare that hash with `python3 atanh_join.py` after dropping the .tsv.gz
+  into `out/`.
 - **macOS arm64** (macos-latest, only the 3.13.17 run had finished; libm calls and `random` did not change between 3.13 and
   3.14 in `../analysis.txt`) is Apple's other libm: sin/cos miss the nearest double ~69 times in 2,000 against ~290 on
   macOS x86_64, tan is just as poor (823), and gauss differs on 49 draws. normalvariate again matches on all 1,000.
