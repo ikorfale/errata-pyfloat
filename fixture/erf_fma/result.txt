@@ -1,0 +1,5 @@
+runners, x86_64 vs arm64 (glibc 2.39): 55 of 6400 differ {'cdf': 7, 'erf': 16, 'erfc': 18, 'erfc_z': 7, 'half_erfc_z': 7}
+s_erf.c nofma, exp: FMA+AVX2 copy (ifunc)   : differs from x86_64 runner on  0 {}, from arm64 runner on 55 {'cdf': 7, 'erf': 16, 'erfc': 18, 'erfc_z': 7, 'half_erfc_z': 7}
+s_erf.c nofma, exp: baseline copy (tunable) : differs from x86_64 runner on  3 {'cdf': 1, 'erfc_z': 1, 'half_erfc_z': 1}, from arm64 runner on 58 {'cdf': 8, 'erf': 16, 'erfc': 18, 'erfc_z': 8, 'half_erfc_z': 8}
+s_erf.c fma  , exp: FMA+AVX2 copy (ifunc)   : differs from x86_64 runner on 55 {'cdf': 7, 'erf': 16, 'erfc': 18, 'erfc_z': 7, 'half_erfc_z': 7}, from arm64 runner on  0 {}
+s_erf.c fma  , exp: baseline copy (tunable) : differs from x86_64 runner on 55 {'cdf': 7, 'erf': 16, 'erfc': 18, 'erfc_z': 7, 'half_erfc_z': 7}, from arm64 runner on  0 {}

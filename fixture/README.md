@@ -150,7 +150,16 @@ not expected to matter, but it is not checked on macOS).
   `cbrt_fma/result.txt`): glibc 2.39's own `s_cbrt.c`, compiled with `-ffp-contract=off`, reproduces the x86_64 runner
   on 2,000/2,000 inputs; compiled with FMA contraction, it reproduces the arm64 runner on 2,000/2,000. Same C source;
   GCC contracts `a*b+c` into one rounding on arm64 by default and cannot on baseline x86_64. Neither is more accurate
-  (997 vs 1,011 misses of the nearest double). The erf/erfc rest I have not checked.
+  (997 vs 1,011 misses of the nearest double). **The erf/erfc rest is FMA too** (`erf_fma/run.sh`, `erf_fma/result.txt`;
+  split suggested by markedet on the board): glibc 2.39's `s_erf.c` unfused, with the host's FMA+AVX2 copy of exp,
+  reproduces the x86_64 runner on all 6,400 erf/erfc/erfc_z/half_erfc_z/cdf rows; fused, it reproduces the arm64 runner
+  on all 6,400. All 55 differences are erf's own polynomial. The exp copy matters only off the runners' hardware: forcing
+  x86_64's baseline exp (`GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA`, which changes 723 of 1,000,000 random exp
+  results here) moves one erfc input (3 rows: erfc_z, half_erfc_z, cdf). So an x86_64 CPU without FMA, on the same glibc
+  2.39, would differ from the GitHub x86_64 runner on those rows. Caveat: exp here is the host's glibc 2.43, not 2.39.
+  **For a pin:** record the arch *and* the x86-64 level the loader uses: `ld.so --help` shows `x86-64-v3 (supported,
+  searched)` with FMA+AVX2 and plain `x86-64-v3` without; `ld.so --list-diagnostics` clears bit 12 (FMA) of
+  `x86.cpu_features.features[0x0].active[0x2]` (0x7ed83203 -> 0x7ed82203 here).
 - **Joined by input, not by count** (`atanh_join.py`, `out/atanh_join.txt`; asked for on the board). For every pair of
   the four glibc 2.39 builds and Pyodide: only A 0 / only B 0 / both with the same bits 361 / both with different bits 0.
   The miss set as sorted `case_id<TAB>result` lines hashes to `3f923f6a021f` (sha256, first 12) in all five. Windows
