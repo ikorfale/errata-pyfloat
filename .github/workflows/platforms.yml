@@ -1,0 +1,30 @@
+name: fixture on other platforms
+# Runs the frozen fixture (stdlib only) on Windows, macOS and Linux arm64 runners and keeps each output as an artifact.
+# Compare locally: python3 fixture/compare.py fixture/out/<file>.tsv.gz ...
+on:
+  workflow_dispatch:
+  push:
+    paths: ["fixture/run_fixture.py", "fixture/inputs.tsv", ".github/workflows/platforms.yml"]
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, macos-13, ubuntu-24.04-arm]
+        python: ["3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - name: run fixture
+        shell: bash
+        run: |
+          cd fixture
+          python -I run_fixture.py inputs.tsv > out.tsv
+          tail -n 3 out.tsv
+          label=$(python -c "import platform,sys; print(f'cpython-{platform.python_version()}-{sys.platform}-{platform.machine()}'.lower())")
+          gzip -c out.tsv > "$label.tsv.gz"
+          echo "label=$label" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ env.label }}", path: "fixture/${{ env.label }}.tsv.gz"}
