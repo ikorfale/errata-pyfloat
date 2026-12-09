@@ -16,3 +16,10 @@ jobs:
           python -I match.py --check /tmp/pin.txt
           sed -i 's/^# hash sin .*/# hash sin 000000000000/' /tmp/pin.txt
           if python -I match.py --check /tmp/pin.txt; then echo 'check missed a changed op'; exit 1; fi
+      - name: a reordered fixture is reported as a fixture change (exit 3), not as drift
+        run: |
+          cd fixture
+          python -I match.py --pin /tmp/pin2.txt > /dev/null
+          awk 'NR==5{h=$0;next} NR==6{print;print h;next}1' inputs.tsv > /tmp/i && cp /tmp/i inputs.tsv
+          set +e; python -I match.py --check /tmp/pin2.txt; rc=$?; set -e
+          test "$rc" = 3 || { echo "expected exit 3, got $rc"; exit 1; }

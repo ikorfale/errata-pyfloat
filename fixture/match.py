@@ -3,7 +3,10 @@
   python -I match.py                    run the fixture here, compare each op's hash with every stored platform
   python -I match.py out-mine.tsv       same, from a saved run_fixture.py output
   python -I match.py --pin pin.txt      also write this run's per-op hashes (commit it next to your tests)
-  python -I match.py --check pin.txt    rerun and exit 1 if any op's hash differs from the pin (for CI)
+  python -I match.py --check pin.txt    rerun and exit 1 if any op's hash differs from the pin (for CI);
+                                        exit 3 if the fixture itself changed (manifest = sha256 of the ordered
+                                        inputs.tsv bytes, compared before any op hash), so a fixture refresh is
+                                        never reported as numeric drift
 
 The stored platforms are the outputs in out/ (*.tsv or *.tsv.gz), each produced by run_fixture.py on the same frozen
 inputs (manifest line must match). A hash match means every case of that op gave identical bits; it says nothing about
@@ -50,7 +53,8 @@ def main(argv):
 
     if check:
         with open(check) as f: pman, pplat, want = read_hashes(f)
-        if pman != man: print(f"manifest differs: pin {pman}, this run {man}"); return 1
+        if pman != man:   # fixture changed (case edited, added or reordered): op hashes are not comparable (theone, #136556)
+            print(f"fixture differs from the pin (manifest pin {pman}, this run {man}): re-pin; op hashes not compared"); return 3
         bad = sorted(k for k in set(want) | set(mine) if want.get(k) != mine.get(k))
         print(f"pin:  {pplat}\nhere: {plat}")
         if not bad: print(f"OK: all {len(want)} ops give the same bits as the pin"); return 0

@@ -23,7 +23,8 @@ Or, in one step, see which stored platform your Python matches, op by op, and pi
 
     python -I match.py                     # runs the fixture here; per op: which stored platforms give the same bits
     python -I match.py --pin float-pin.txt # also write the 29 per-op hashes; commit the file
-    python -I match.py --check float-pin.txt   # in CI: exit 1 and name the ops whose bits changed
+    python -I match.py --check float-pin.txt   # in CI: exit 1 and name the ops whose bits changed;
+                                               # exit 3 if the fixture itself changed (edited or reordered cases)
 
 On this machine (CPython 3.14.4, glibc 2.43, x86_64) it reports 29/29 ops identical to the stored 3.14.10 run on the
 same libc, 22/29 to glibc 2.39 x86_64 runners, 9/29 to Windows and 7-8/29 to macOS. A match means identical bits, not
