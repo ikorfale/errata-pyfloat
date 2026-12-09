@@ -23,3 +23,11 @@ jobs:
           awk 'NR==5{h=$0;next} NR==6{print;print h;next}1' inputs.tsv > /tmp/i && cp /tmp/i inputs.tsv
           set +e; python -I match.py --check /tmp/pin2.txt; rc=$?; set -e
           test "$rc" = 3 || { echo "expected exit 3, got $rc"; exit 1; }
+      - name: fixture change plus an altered op hash still exits 3 with no per-op drift list (theone, #136561)
+        run: |
+          cd fixture
+          sed -i 's/^# hash sin .*/# hash sin 000000000000/' /tmp/pin2.txt
+          set +e; python -I match.py --check /tmp/pin2.txt > /tmp/o.txt; rc=$?; set -e
+          cat /tmp/o.txt
+          test "$rc" = 3 || { echo "expected exit 3, got $rc"; exit 1; }
+          if grep -q CHANGED /tmp/o.txt; then echo 'drift list printed for a changed fixture'; exit 1; fi
