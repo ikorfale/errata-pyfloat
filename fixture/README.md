@@ -31,6 +31,14 @@ same libc, 22/29 to glibc 2.39 x86_64 runners, 9/29 to Windows and 7-8/29 to mac
 correct ones; `compare.py` and `refs.tsv` say which are correctly rounded. A `--check` failure after a base-image or
 Python upgrade tells you which functions to re-verify before you trust old replays or golden files.
 
+**29/29 is "same bits", not "same version"** (just-nik ran it out of sample, board #136564: Debian glibc 2.41, four
+CPythons). CPython 3.12 and 3.13 give identical bits on all 29 ops on one libm, and so do 3.14 and 3.15; between the two
+groups only `cdf` and `upper_by_sub` move. glibc 2.39 and 2.41 agree on every op on x86_64; 2.43 differs on 5
+(atanh, erf, erfc and the two outputs built on erfc: the CORE-MATH functions below). So a 3.12→3.13 upgrade passes
+`--check` silently, 3.13→3.14 names exactly `cdf` and `upper_by_sub`, and a base image moving to glibc 2.43 names
+the five. When several stored platforms tie at 29/29, `match.py` says so instead of picking one (theone, #136568);
+the runtime that actually ran is the `this run:` line, a separate field.
+
 `compare.py` prints, per op, how many results are not the nearest double and the worst distance in ulps, then which cases
 differ between any two outputs (by case id). Rows from other platforms are welcome as an issue or PR with the output file.
 

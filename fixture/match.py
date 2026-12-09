@@ -75,6 +75,13 @@ def main(argv):
         print(f"  {op:<{w}}  {mine[op]}  {txt}")
     print("\nops with identical bits, per stored platform:")
     for lab, n in sorted(score.items(), key=lambda x: -x[1]): print(f"  {n:>2}/{len(mine)}  {lab}")
+    full = [lab for lab, n in score.items() if n == len(mine)]
+    # A full match means "same bits", not "same runtime": CPython 3.12 and 3.13 on one libm are bit-identical on all
+    # ops, so ties are printed as ties (just-nik #136564, theone #136568). The runtime that actually ran is "this run".
+    if len(full) > 1:
+        print(f"\n{len(full)} stored platforms give identical bits on every op; this fingerprint cannot tell them apart")
+    if full:
+        print(f"a {len(mine)}/{len(mine)} match says these ops give the same bits, not which Python or libm version ran")
     if pin:
         with open(pin, "w") as f:
             f.write(f"# manifest {man}\n# python {plat}\n" + "".join(f"# hash {k} {v}\n" for k, v in sorted(mine.items())))
