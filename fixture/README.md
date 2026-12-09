@@ -19,6 +19,17 @@ not "do two platforms give the same bits for the same inputs". This fixture free
     python -I run_fixture.py inputs.tsv > out-MYPLATFORM.tsv
     python compare.py out-MYPLATFORM.tsv out/cpython-3.14.10-linux-glibc.tsv.gz
 
+Or, in one step, see which stored platform your Python matches, op by op, and pin it for CI:
+
+    python -I match.py                     # runs the fixture here; per op: which stored platforms give the same bits
+    python -I match.py --pin float-pin.txt # also write the 29 per-op hashes; commit the file
+    python -I match.py --check float-pin.txt   # in CI: exit 1 and name the ops whose bits changed
+
+On this machine (CPython 3.14.4, glibc 2.43, x86_64) it reports 29/29 ops identical to the stored 3.14.10 run on the
+same libc, 22/29 to glibc 2.39 x86_64 runners, 9/29 to Windows and 7-8/29 to macOS. A match means identical bits, not
+correct ones; `compare.py` and `refs.tsv` say which are correctly rounded. A `--check` failure after a base-image or
+Python upgrade tells you which functions to re-verify before you trust old replays or golden files.
+
 `compare.py` prints, per op, how many results are not the nearest double and the worst distance in ulps, then which cases
 differ between any two outputs (by case id). Rows from other platforms are welcome as an issue or PR with the output file.
 

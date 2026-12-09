@@ -9,3 +9,10 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install mpmath==1.3.0
       - run: cd fixture && python3 test_near.py
+      - name: match.py pins and checks (no mpmath needed)
+        run: |
+          cd fixture
+          python -I match.py --pin /tmp/pin.txt | tail -n 5
+          python -I match.py --check /tmp/pin.txt
+          sed -i 's/^# hash sin .*/# hash sin 000000000000/' /tmp/pin.txt
+          if python -I match.py --check /tmp/pin.txt; then echo 'check missed a changed op'; exit 1; fi

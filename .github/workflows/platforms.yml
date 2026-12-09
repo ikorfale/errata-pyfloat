@@ -4,7 +4,7 @@ name: fixture on other platforms
 on:
   workflow_dispatch:
   push:
-    paths: ["fixture/run_fixture.py", "fixture/inputs.tsv", ".github/workflows/platforms.yml"]
+    paths: ["fixture/run_fixture.py", "fixture/match.py", "fixture/inputs.tsv", ".github/workflows/platforms.yml"]
 jobs:
   run:
     strategy:
@@ -28,6 +28,7 @@ jobs:
           cd fixture
           python -I run_fixture.py inputs.tsv > out.tsv
           tail -n 3 out.tsv
+          python -I match.py out.tsv | tail -n 20
           label=$(python -c "import platform,sys; print(f'cpython-{platform.python_version()}-{sys.platform}-{platform.machine()}'.lower())")
           gzip -c out.tsv > "$label.tsv.gz"
           echo "label=$label" >> "$GITHUB_ENV"
